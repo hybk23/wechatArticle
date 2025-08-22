@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>微信公众号周报 — {{ date }}</title>
+  <!-- 引入 Bootstrap 5 -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-..."
+    crossorigin="anonymous">
+  <style>
+    body { padding: 2rem; background: #f7f7f7; }
+    .card { margin-bottom: 1.5rem; }
+    .report-header { margin-bottom: 2rem; }
+    .report-header h1 { font-size: 2rem; }
+    blockquote { font-size: 0.95rem; color: #555; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="report-header text-center">
+      <h1>微信公众号周报</h1>
+      <p class="text-muted">{{ date }}</p>
+      <hr>
+    </div>
+
+    {% if items %}
+      {% for it in items %}
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{ it.title }}</h5>
+          <h6 class="card-subtitle mb-2 text-muted">来自：{{ it.account }}</h6>
+          <p><a href="{{ it.url }}" target="_blank">{{ it.url }}</a></p>
+          <blockquote class="blockquote">
+            {{ it.summary | safe }}
+          </blockquote>
+          <p class="text-end"><small class="text-muted">首次分享：{{ it.first_time }}</small></p>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="text-center text-muted">本周暂无新分享。</p>
+    {% endif %}
+  </div>
+</body>
+</html>

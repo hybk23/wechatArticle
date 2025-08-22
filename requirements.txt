@@ -1,0 +1,10 @@
+Flask
+celery
+redis
+requests
+beautifulsoup4
+lxml
+openai
+jinja2
+sqlalchemy
+xmltodict
